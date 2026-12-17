@@ -1,0 +1,182 @@
+<%# Шаблон административной панели. Сервер передаёт сюда массивы animals, news и messages. %>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — Добрые лапы</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #333;
+            margin: 0;
+            padding: 30px 7%;
+        }
+
+        h1, h2 {
+            color: #365f40;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 70px;
+            vertical-align: middle;
+        }
+
+        button {
+            background: #477b55;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #365f40;
+        }
+
+        .delete-button {
+            background: #b94b4b;
+        }
+
+        .delete-button:hover {
+            background: #923838;
+        }
+
+        .date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 30px;
+            color: #477b55;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logout:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🐾 Панель администратора</h1>
+
+    <%# Форма отправляет данные нового животного на сервер методом POST. %>
+    <h2>Добавить животное</h2>
+
+    <div class="card">
+        <form action="/admin/animals/add" method="POST">
+            <input name="name" placeholder="Имя животного" required>
+
+            <select name="type">
+                <option value="Собака">Собака</option>
+                <option value="Кошка">Кошка</option>
+            </select>
+
+            <input name="age" placeholder="Возраст" required>
+            <input name="description" placeholder="Описание" required>
+            <input name="image" placeholder="Ссылка на фотографию" required>
+
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <h2>Наши животные</h2>
+
+    <%# forEach перебирает массив животных и выводит карточку каждого питомца. %>
+    <% animals.forEach(animal => { %>
+        <div class="card">
+            <h3><%= animal.name %></h3>
+            <p><%= animal.type %> · <%= animal.age %></p>
+            <p><%= animal.description %></p>
+
+            <form action="/admin/animals/delete/<%= animal.id %>" method="POST">
+                <button class="delete-button" type="submit">Удалить</button>
+            </form>
+        </div>
+    <% }) %>
+
+    <%# Форма публикации новости. %>
+    <h2>Добавить новость</h2>
+
+    <div class="card">
+        <form action="/admin/news/add" method="POST">
+            <input name="title" placeholder="Заголовок новости" required>
+            <textarea name="text" placeholder="Текст новости" required></textarea>
+            <button type="submit">Опубликовать</button>
+        </form>
+    </div>
+
+    <h2>Новости приюта</h2>
+
+    <%# Выводим все новости, переданные сервером. %>
+    <% news.forEach(item => { %>
+        <div class="card">
+            <h3><%= item.title %></h3>
+            <p class="date"><%= item.date %></p>
+            <p><%= item.text %></p>
+
+            <form action="/admin/news/delete/<%= item.id %>" method="POST">
+                <button class="delete-button" type="submit">Удалить</button>
+            </form>
+        </div>
+    <% }) %>
+
+    <%# Ниже отображаются сообщения из формы обратной связи. %>
+    <h2>Сообщения посетителей</h2>
+
+    <% if (messages.length === 0) { %>
+        <p>Сообщений пока нет.</p>
+    <% } %>
+
+<% messages.forEach(message => { %>
+    <div class="card">
+        <h3><%= message.name %></h3>
+        <p>Email: <%= message.email %></p>
+        <p>Сообщение: <%= message.message %></p>
+        <p class="date"><%= message.date %></p>
+
+        <form action="/admin/messages/delete/<%= message.id %>" method="POST">
+            <button class="delete-button" type="submit">Удалить сообщение</button>
+        </form>
+    </div>
+<% }) %>
+
+    <%# Ссылка завершает сессию администратора. %>
+    <a class="logout" href="/admin/logout">Выйти из панели</a>
+</body>
+</html>

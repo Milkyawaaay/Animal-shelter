@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Бим",
+    "type": "Собака",
+    "age": "2 года",
+    "description": "Добрый и активный пёс, ищет любящую семью.",
+    "image": "https://images.dog.ceo/breeds/retriever-golden/n02099601_100.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Мурка",
+    "type": "Кошка",
+    "age": "1 год",
+    "description": "Ласковая кошка, любит внимание и спокойствие.",
+    "image": "https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg"
+  }
+]

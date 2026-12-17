@@ -1,0 +1,258 @@
+/* Общие настройки: убираем стандартные отступы и задаём шрифт и фон. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Плавная прокрутка при переходе по ссылкам меню. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #333;
+}
+
+/* Шапка сайта и навигация. */
+.header {
+    background: #ffffff;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #477b55;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #477b55;
+}
+
+/* Приветственный блок на главной странице. */
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: #e5f0df;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #365f40;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #477b55;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+section:not(.hero) {
+    padding: 65px 8%;
+}
+
+h2 {
+    text-align: center;
+    color: #365f40;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* Кнопки фильтра каталога животных. */
+.filters {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+button {
+    background: #477b55;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #365f40;
+}
+
+/* Расположение карточек животных и новостей. */
+.animal-list,
+.news-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.animal-card,
+.news-card {
+    background: white;
+    width: 280px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+    line-height: 1.6;
+}
+
+.animal-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.animal-card h3,
+.news-card h3 {
+    color: #477b55;
+    margin: 10px 0;
+}
+
+.news-card small {
+    color: #888;
+}
+
+/* Поля и расположение формы обратной связи. */
+.contact form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Подвал сайта. */
+.footer {
+    background: #365f40;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+.footer h3 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.footer nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.footer nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer nav a:hover {
+    text-decoration: underline;
+}
+/* Блок погоды и карточка с погодными показателями. */
+.weather {
+    text-align: center;
+}
+
+.weather-card {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000012;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+}
+
+.weather-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.weather-item span {
+    font-size: 32px;
+}
+
+.weather-item small {
+    color: #777;
+}
+
+.weather-item h3 {
+    color: #477b55;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.weather-note {
+    margin-top: 20px;
+    color: #777;
+}
